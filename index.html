@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>轻本蔬官网 · 5 版本汇总预览展厅</title>
+<style>
+  :root {
+    --bar-bg: #15261C;
+    --bar-ink: #F4F1EA;
+    --accent: #DFBA78;
+    --pill-bg: rgba(255, 255, 255, 0.10);
+    --pill-active: #F7F4EC;
+    --pill-active-ink: #15261C;
+    --stage-bg: #E7E3DA;
+    --sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--sans);
+    background: var(--stage-bg);
+    color: var(--bar-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    height: 58px;
+    background: var(--bar-bg);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand strong { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #FFFFFF; }
+  .brand span { font-size: 11px; color: var(--accent); opacity: 0.9; }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: none;
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--pill-bg);
+    color: rgba(244, 241, 234, 0.86);
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+  .tab:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+  .tab.active {
+    background: var(--pill-active);
+    color: var(--pill-active-ink);
+    font-weight: 700;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .vp-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: rgba(244, 241, 234, 0.88);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .vp-btn.active {
+    background: var(--accent);
+    color: #15261C;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .open-ext {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .open-ext:hover { background: rgba(255, 255, 255, 0.24); }
+
+  .meta-strip {
+    height: 34px;
+    background: #F4F1EA;
+    color: #4D473F;
+    border-bottom: 1px solid rgba(21, 38, 28, 0.12);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .meta-strip b { color: #15261C; }
+
+  .stage {
+    height: calc(100vh - 92px);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: var(--stage-bg);
+    overflow: hidden;
+  }
+  .frame-shell {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), margin 0.28s ease;
+    box-shadow: 0 12px 44px rgba(0, 0, 0, 0.14);
+  }
+  .frame-shell.mobile {
+    width: 390px;
+    height: calc(100% - 28px);
+    margin-top: 14px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 8px solid #1C1B19;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #FFFFFF;
+  }
+
+  @media (max-width: 900px) {
+    .brand span, .vp-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>轻本蔬官网预览展厅</strong>
+      <span>5 版本一键对比</span>
+    </div>
+
+    <nav class="tabs" id="verTabs">
+      <button class="tab active" data-idx="0">版1 · 5页真网站交互版</button>
+      <button class="tab" data-idx="1">版2 · 当代华人杂志版</button>
+      <button class="tab" data-idx="2">版3 · 当代华人烟火融合版</button>
+      <button class="tab" data-idx="3">版4 · 温暖人情底蕴版</button>
+      <button class="tab" data-idx="4">版5 · 国际极简精修版</button>
+    </nav>
+
+    <div class="tools">
+      <button class="vp-btn active" id="btnDesktop">电脑宽屏</button>
+      <button class="vp-btn" id="btnMobile">手机 390px</button>
+      <a class="open-ext" id="extLink" href="./v1.html" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+    </div>
+  </header>
+
+  <div class="meta-strip">
+    <span id="verSummary"><b>版1 · 5页真网站交互版</b> — 顶部 5 个独立子页面真切换、侧滑产品详情抽屉、常备清单、食谱做法弹窗、FAQ 折叠与 B 端试样表单</span>
+    <span>提示：点击上方按钮可随时切换版本或切换手机端视图</span>
+  </div>
+
+  <main class="stage">
+    <div class="frame-shell" id="frameShell">
+      <iframe id="previewFrame" src="./v1.html" title="轻本蔬官网版本预览"></iframe>
+    </div>
+  </main>
+
+<script>
+const VERSIONS = [
+  {
+    name: "版1 · 5页真网站交互版",
+    file: "./v1.html",
+    summary: "顶部 5 个独立子页面真切换、侧滑产品详情抽屉、常备清单、食谱做法弹窗、FAQ 折叠与 B 端试样表单"
+  },
+  {
+    name: "版2 · 当代华人杂志版",
+    file: "./v2.html",
+    summary: "高定杂志式图文咬合：跨边压图封面、双图叠层图注、图文穿插大标题、卡片压边切图与六蔬风物图鉴"
+  },
+  {
+    name: "版3 · 当代华人烟火融合版",
+    file: "./v3.html",
+    summary: "纯手部华人暖桌氛围（零人脸/零日式）＋ 一滴 1–3°C 冰水珠连续长卷 ＋ 巨型字标衔接 ＋ 零缝隙 50/50 拼板"
+  },
+  {
+    name: "版4 · 温暖人情底蕴版",
+    file: "./v4.html",
+    summary: "暖羊皮纸色板、团聚餐桌首屏、多代农人肖像、2018–2026 编年与人间餐桌故事墙"
+  },
+  {
+    name: "版5 · 国际极简精修版",
+    file: "./v5.html",
+    summary: "海外极简清透色板、大留白结构与三段工艺叙事"
+  }
+];
+
+const frame = document.getElementById("previewFrame");
+const summary = document.getElementById("verSummary");
+const extLink = document.getElementById("extLink");
+const shell = document.getElementById("frameShell");
+
+document.getElementById("verTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  const v = VERSIONS[Number(btn.dataset.idx)];
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  frame.src = v.file;
+  extLink.href = v.file;
+  summary.innerHTML = `<b>${v.name}</b> — ${v.summary}`;
+});
+
+document.getElementById("btnDesktop").addEventListener("click", () => {
+  shell.classList.remove("mobile");
+  document.getElementById("btnDesktop").classList.add("active");
+  document.getElementById("btnMobile").classList.remove("active");
+});
+document.getElementById("btnMobile").addEventListener("click", () => {
+  shell.classList.add("mobile");
+  document.getElementById("btnMobile").classList.add("active");
+  document.getElementById("btnDesktop").classList.remove("active");
+});
+</script>
+</body>
+</html>
